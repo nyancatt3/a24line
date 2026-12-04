@@ -401,3 +401,100 @@ footer {
     display: inline-block;
     width: auto;
 }
+
+/* A24 LINE — ABOUT SECTION */
+
+.about-intro {
+    max-width: 900px;
+    margin: 25px 0 45px;
+    padding: 25px;
+    background: rgba(45, 42, 27, 0.75);
+    border-left: 3px solid #d7b94d;
+    color: #e1d6ae;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.about-block {
+    max-width: 950px;
+    margin: 25px 0;
+    padding: 30px;
+    background: rgba(30, 29, 19, 0.82);
+    border: 1px solid #514a30;
+}
+
+.about-block h3 {
+    color: #d7b94d;
+    font-size: 17px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.about-block p {
+    color: #c8c0a3;
+    line-height: 1.85;
+    margin: 13px 0;
+}
+
+.about-block ul {
+    padding-left: 25px;
+    margin: 15px 0;
+    color: #c8c0a3;
+    line-height: 2;
+}
+
+.rank-list b,
+.prototype-list b {
+    color: #e0c65f;
+}
+
+.about-warning {
+    padding: 15px;
+    background: rgba(130, 70, 40, 0.15);
+    border-left: 2px solid #a96b48;
+    color: #e0ad83 !important;
+}
+
+.prototype-heading {
+    color: #d7b94d !important;
+    margin-top: 25px !important;
+    letter-spacing: 1px;
+}
+
+.about-ending {
+    max-width: 950px;
+    margin-top: 40px;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background: rgba(45, 42, 27, 0.85);
+    border: 1px solid #655b37;
+    text-align: center;
+    color: #c8bd91;
+    letter-spacing: 2px;
+}
+
+.about-ending strong {
+    flex-basis: 100%;
+    color: #e0c65f;
+    font-size: 19px;
+}
+
+@media (max-width: 600px) {
+    .about-block {
+        padding: 20px;
+    }
+
+    .about-intro {
+        font-size: 15px;
+        padding: 18px;
+    }
+
+    .about-ending {
+        gap: 15px;
+        font-size: 12px;
+    }
+}
