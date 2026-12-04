@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Unbounded:wght@400;600;800&display=swap');
+
+:root {
+    --yellow: #d6c477;
+    --dark: #171711;
+    --red: #a83b32;
+    --text: #e9e3cf;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #171711;
+    border-bottom: 1px solid #48432d;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    color: var(--yellow);
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #aaa58e;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--yellow);
+}
+
+.hero {
+    min-height: 650px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    background:
+        linear-gradient(90deg, rgba(15,15,10,.88), rgba(15,15,10,.2)),
+        linear-gradient(rgba(20,18,10,.2), rgba(20,18,10,.5)),
+        url('images/backrooms.jpg') center/cover;
+    border-bottom: 2px solid var(--yellow);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.eyebrow, .section-label {
+    color: var(--red);
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(65px, 12vw, 145px);
+    font-weight: 800;
+    letter-spacing: -8px;
+    color: #eee5c9;
+    line-height: 1;
+}
+
+h1 span {
+    color: var(--yellow);
+}
+
+.subtitle {
+    margin-top: 25px;
+    letter-spacing: 5px;
+    font-size: 15px;
+}
+
+.enter-button {
+    display: inline-block;
+    margin-top: 45px;
+    padding: 17px 28px;
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.enter-button:hover {
+    background: var(--yellow);
+    color: var(--dark);
+}
+
+.coordinates {
+    position: absolute;
+    right: 7%;
+    bottom: 30px;
+    color: #b5aa83;
+    font-size: 11px;
+}
+
+.section {
+    padding: 100px 8%;
+    border-bottom: 1px solid #393727;
+}
+
+h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(27px, 5vw, 48px);
+    margin-bottom: 30px;
+}
+
+h2 span {
+    color: var(--yellow);
+}
+
+.description {
+    max-width: 650px;
+    color: #aaa58e;
+    line-height: 2;
+    font-size: 16px;
+}
+
+.units-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.unit {
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #262519;
+    border: 1px solid #514a30;
+    color: var(--yellow);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.unit:hover {
+    background: #393321;
+    border-color: var(--yellow);
+    transform: translateY(-5px);
+}
+
+.stages {
+    display: grid;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.stages div {
+    padding: 25px;
+    background: #242319;
+    border-left: 3px solid var(--red);
+    color: #c9c1a6;
+    letter-spacing: 2px;
+}
+
+footer {
+    padding: 35px;
+    text-align: center;
+    color: #716c59;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+@media (max-width: 700px) {
+    .header {
+        height: auto;
+        padding: 20px;
+        align-items: flex-start;
+        gap: 20px;
+        flex-direction: column;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    h1 {
+        letter-spacing: -4px;
+    }
+
+    .units-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Анимация появления */
+.hidden {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.unit {
+    cursor: pointer;
+}
+
+.unit-page {
+    min-height: 75vh;
+    padding: 100px 8%;
+    background:
+        linear-gradient(rgba(20,18,10,.8), rgba(20,18,10,.95)),
+        url('images/backrooms.jpg') center/cover;
+}
+
+.unit-page h1 {
+    font-size: clamp(45px, 9vw, 100px);
+    letter-spacing: -4px;
+    margin-bottom: 25px;
+}
+
+.unit-info {
+    margin-top: 50px;
+    max-width: 600px;
+    border: 1px solid #514a30;
+    background: rgba(30,29,19,.85);
+}
+
+.unit-info p {
+    padding: 22px;
+    border-bottom: 1px solid #514a30;
+    color: #d6c477;
+    letter-spacing: 2px;
+}
+
+.unit-info p:last-child {
+    border-bottom: none;
+}
+
+/* A24 LINE APPLICATION */
+
+.application-page {
+    min-height: 100vh;
+    padding: 90px 8%;
+    background:
+        linear-gradient(rgba(15, 14, 9, .88), rgba(15, 14, 9, .96)),
+        url('images/backrooms.jpg') center/cover fixed;
+}
+
+.application-page h1 {
+    font-size: clamp(35px, 7vw, 75px);
+    letter-spacing: -3px;
+    margin: 20px 0;
+    color: #e0d39a;
+}
+
+.application-page .description {
+    color: #a69b70;
+    letter-spacing: 2px;
+    margin-bottom: 45px;
+}
+
+.rules-box {
+    max-width: 850px;
+    padding: 30px;
+    margin-bottom: 45px;
+    background: rgba(35, 33, 21, .9);
+    border: 1px solid #655b37;
+}
+
+.rules-box h2 {
+    color: #e0d39a;
+    margin-bottom: 25px;
+}
+
+.rules-box p {
+    color: #c5bd9e;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.secret-word {
+    color: #d7b94d !important;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+#applicationForm {
+    max-width: 850px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#applicationForm label {
+    color: #cfc28b;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+#applicationForm input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 16px;
+    background: rgba(35, 33, 21, .9);
+    border: 1px solid #655b37;
+    color: #fff2c2;
+    outline: none;
+    font-family: inherit;
+}
+
+#applicationForm input:focus {
+    border-color: #d7b94d;
+}
+
+#applicationForm input[type="file"] {
+    color: #cfc28b;
+}
+
+#applicationForm .agreement {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ddd2a9;
+    line-height: 1.5;
+}
+
+.form-divider {
+    color: #d7b94d;
+    letter-spacing: 3px;
+    margin-top: 35px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #655b37;
+}
+
+#applicationForm .enter-button {
+    margin-top: 35px;
+    cursor: pointer;
+}
+
+#applicationForm .enter-button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+#formMessage {
+    color: #d7b94d;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .application-page {
+        padding: 65px 6%;
+    }
+
+    .rules-box {
+        padding: 20px;
+    }
+}
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-buttons .enter-button {
+    display: inline-block;
+    width: auto;
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A24 LINE — APPLICATION</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">A24 LINE</div>
+    <nav>
+        <a href="index.html">ГЛАВНАЯ</a>
+        <a href="index.html#units">ЮНИТЫ</a>
+    </nav>
+</header>
+
+<main class="application-page">
+    <p class="section-label">A24 LINE / ENTRY SYSTEM</p>
+    <h1>ПОДАЧА ЗАЯВКИ</h1>
+    <p class="description">ПРЕЖДЕ ЧЕМ ВОЙТИ, ОЗНАКОМЬТЕСЬ С ПРОТОКОЛОМ</p>
+
+    <section class="rules-box">
+        <h2>ПРАВИЛА ПРОЕКТА</h2>
+        <p>01 / Агрессия, неактив, неуважение к участникам, стаффу и жюри, неадекватное поведение — выгон.</p>
+        <p>02 / Рест можно взять только на один раунд.</p>
+        <p>03 / Возрастное ограничение — 11+ с исключениями.</p>
+        <p>04 / Уникальные предложения к записи приветствуются и дают бонусы.</p>
+        <p class="secret-word">КОДОВОЕ СЛОВО: ЛОСТ</p>
+    </section>
+
+    <form id="applicationForm" enctype="multipart/form-data">
+
+        <label class="agreement">
+            <input type="checkbox" name="rulesAccepted" value="true" required>
+            Я прочитала правила и согласна с ними
+        </label>
+
+        <label>КОДОВОЕ СЛОВО</label>
+        <input type="text" name="codeWord" placeholder="Введите кодовое слово" required>
+
+        <div class="form-divider">IDENTIFICATION DATA</div>
+
+        <label>1. ПСЕВДОНИМ (РУСС / ENG)</label>
+        <input type="text" name="nickname" required>
+
+        <label>2. ВОЗРАСТ</label>
+        <input type="number" name="age" min="1" max="99" placeholder="Полных лет" required>
+
+        <label>3. НАВЫКИ И НАПРАВЛЕНИЕ</label>
+        <input type="text" name="skillsDescription" placeholder="Ваше направление" required>
+        <label>ФАЙЛЫ С НАВЫКАМИ (MP3 / АРХИВ)</label>
+        <input type="file" name="skillsFiles" accept="audio/*,.zip,.rar,.7z" multiple>
+
+        <label>4. ПРОТОТИП</label>
+        <input type="text" name="prototype" placeholder="Выберите прототип из закреплённого поста" required>
+
+        <label>5. MBTI</label>
+        <input type="text" name="mbti" placeholder="Например, INFP" required>
+
+        <label>6. АКТИВНОСТЬ (0–10)</label>
+        <input type="number" name="activity" min="0" max="10" required>
+
+        <label>7. АГРЕССИВНОСТЬ (0–10)</label>
+        <input type="number" name="aggression" min="0" max="10" required>
+
+        <label>8. ЮЗЕР TELEGRAM</label>
+        <input type="text" name="username" placeholder="@username" required>
+
+        <button type="submit" class="enter-button" id="submitButton">
+            ОТПРАВИТЬ ЗАЯВКУ ↗
+        </button>
+
+        <p id="formMessage"></p>
+    </form>
+</main>
+
+<footer>A24 LINE © 2026</footer>
+
+<script>
+const form = document.getElementById('applicationForm');
+const message = document.getElementById('formMessage');
+const button = document.getElementById('submitButton');
+
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    button.disabled = true;
+    button.textContent = 'ОТПРАВКА...';
+    message.textContent = '';
+
+    try {
+        const response = await fetch('/api/application', {
+            method: 'POST',
+            body: new FormData(form)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'Ошибка отправки');
+        }
+
+        message.textContent = 'ЗАЯВКА УСПЕШНО ОТПРАВЛЕНА!';
+        form.reset();
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+
+    button.disabled = false;
+    button.textContent = 'ОТПРАВИТЬ ЗАЯВКУ ↗';
+});
+</script>
+
+</body>
+</html>
